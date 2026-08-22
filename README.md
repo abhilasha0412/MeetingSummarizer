@@ -171,18 +171,17 @@ GROQ_API_KEY=gsk_your_groq_api_key_here
 
 ### 4. Run the Application
 
-**Using Python:**
+**Option A: Streamlit Web Dashboard (Primary & Streamlit Cloud):**
 ```bash
-python app.py
+streamlit run app.py
 ```
+Open your browser at **`http://localhost:8501`** (or deploy directly to Streamlit Community Cloud by pointing the main file to `app.py`).
 
-**Using Uvicorn:**
+**Option B: FastAPI REST Service & Static Frontend:**
 ```bash
-uvicorn app:app --reload --port 8000
+uvicorn fastapi_app:app --reload --port 8000
 ```
-
-### 5. Access the Web App
-Open your browser and navigate to: **`http://127.0.0.1:8000`**
+Open your browser at **`http://127.0.0.1:8000`**
 
 ---
 
