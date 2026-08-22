@@ -638,6 +638,15 @@ document.addEventListener('DOMContentLoaded', () => {
     btnFreeAiGuide.addEventListener('click', () => freeAiModal.classList.remove('hidden'));
   }
 
+  // Close modals when clicking on background backdrop
+  document.querySelectorAll('.modal-overlay').forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+      }
+    });
+  });
+
   // Pure Client-Side NLP Heuristics
   function generateClientSideAnalysis(transcriptText, filename = "Meeting") {
     const lines = transcriptText.split("\n").map(l => l.trim()).filter(l => l.length > 0);
