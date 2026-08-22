@@ -1,0 +1,242 @@
+[
+  {
+    "id": "sample-tech-arch-1",
+    "title": "⚡ Q3 Cloud Migration & Microservices Architecture Sync",
+    "date": "2026-08-20",
+    "duration": "24m 15s",
+    "durationSeconds": 1455,
+    "speakers": ["Sarah Chen (Lead Architect)", "David Kim (DevOps Lead)", "Elena Rostova (Backend Lead)", "Marcus Brody (Product Lead)"],
+    "sentiment": "Highly Productive & Collaborative",
+    "sentimentScore": 92,
+    "wordCount": 1840,
+    "executiveSummary": "The engineering and DevOps leadership aligned on the Q3 Kubernetes migration strategy, database sharding timelines, and real-time Kafka event streaming architecture. The team agreed to phase out legacy monolith services by the end of October while establishing strict 99.99% uptime SLA benchmarks. Potential latency bottlenecks on the payment gateway were identified and assigned for benchmarking.",
+    "keyDecisions": [
+      {
+        "decision": "Adopt Amazon EKS (Kubernetes) with Terraform IaC for multi-region deployment",
+        "impact": "High Impact",
+        "rationale": "Reduces infrastructure costs by 35% and improves disaster recovery failover time to under 90 seconds."
+      },
+      {
+        "decision": "Migrate PostgreSQL monolith to Aurora Distributed Shards with Redis caching",
+        "impact": "Critical",
+        "rationale": "Required to handle the projected 10x traffic spike for the upcoming Black Friday sale."
+      },
+      {
+        "decision": "Standardize all internal microservices on gRPC and Protobuf v3",
+        "impact": "Medium Impact",
+        "rationale": "Reduces payload size by 60% and guarantees strict cross-service contract typing."
+      }
+    ],
+    "actionItems": [
+      {
+        "id": "act-101",
+        "task": "Finalize Terraform VPC peering & IAM permission security templates",
+        "assignee": "David Kim",
+        "priority": "High",
+        "dueDate": "2026-08-28",
+        "completed": false
+      },
+      {
+        "id": "act-102",
+        "task": "Run load testing benchmarks on gRPC vs REST for Payment Gateway endpoint",
+        "assignee": "Elena Rostova",
+        "priority": "High",
+        "dueDate": "2026-08-30",
+        "completed": true
+      },
+      {
+        "id": "act-103",
+        "task": "Draft rollback and circuit-breaker documentation for staging canary rollout",
+        "assignee": "Sarah Chen",
+        "priority": "Medium",
+        "dueDate": "2026-09-04",
+        "completed": false
+      },
+      {
+        "id": "act-104",
+        "task": "Update product release changelog and communicate scheduled maintenance window to stakeholders",
+        "assignee": "Marcus Brody",
+        "priority": "Low",
+        "dueDate": "2026-09-08",
+        "completed": false
+      }
+    ],
+    "topics": [
+      { "name": "Kubernetes Cluster Sizing & Cost Projections", "time": "00:00 - 07:30" },
+      { "name": "Database Sharding & Data Migration Protocol", "time": "07:31 - 15:45" },
+      { "name": "Service-to-Service gRPC Contract Validation", "time": "15:46 - 21:10" },
+      { "name": "Next Steps, Ownership & Q&A", "time": "21:11 - 24:15" }
+    ],
+    "transcript": [
+      { "time": "00:05", "speaker": "Sarah Chen", "text": "Alright everyone, let's get started. Today's primary focus is locking down our architecture plan for the Kubernetes cluster migration and deciding on our database sharding strategy." },
+      { "time": "00:32", "speaker": "David Kim", "text": "From the DevOps side, we tested Terraform scripts for Amazon EKS across both us-east and us-west regions. The multi-region failover tests passed with under 90 seconds latency." },
+      { "time": "02:15", "speaker": "Elena Rostova", "text": "That's great David. On the backend, we noticed our legacy PostgreSQL instance is hitting 85% CPU during peak spikes. If we don't migrate to Aurora distributed shards before Black Friday, we will hit connection limits." },
+      { "time": "04:40", "speaker": "Sarah Chen", "text": "Agreed Elena. Let's make Aurora sharding a critical milestone. Marcus, how does that align with our product roadmap?" },
+      { "time": "05:10", "speaker": "Marcus Brody", "text": "As long as we maintain a zero-downtime canary deployment, this directly unblocks our Q4 enterprise onboarding. Let's schedule the migration window on a Sunday morning." },
+      { "time": "07:35", "speaker": "Elena Rostova", "text": "Also, I strongly recommend replacing our REST endpoints with gRPC for internal service communications. It will cut network payload by over 60%." },
+      { "time": "10:20", "speaker": "David Kim", "text": "I will handle the IAM role configurations and VPC peering. I can have the Terraform modules reviewed by this Friday." },
+      { "time": "14:15", "speaker": "Sarah Chen", "text": "Elena, can you run the load test comparison on the Payment Gateway gRPC handler by next Tuesday?" },
+      { "time": "14:50", "speaker": "Elena Rostova", "text": "Already in progress! I'll post the Grafana metrics in the #eng-architecture channel." },
+      { "time": "18:30", "speaker": "Sarah Chen", "text": "Awesome. Let's wrap up. David owns the Terraform security templates, Elena owns the load test, and I will write the disaster recovery rollback guide. Thanks everyone!" }
+    ]
+  },
+  {
+    "id": "sample-product-growth-2",
+    "title": "🚀 AI Feature Launch & User Acquisition Strategy Sprint",
+    "date": "2026-08-21",
+    "duration": "18m 40s",
+    "durationSeconds": 1120,
+    "speakers": ["Jessica Taylor (VP Product)", "Liam Vance (Head of Growth)", "Aisha Patel (Design Lead)", "Jordan Reed (Engineering Mgr)"],
+    "sentiment": "Energetic & Forward-Looking",
+    "sentimentScore": 96,
+    "wordCount": 1420,
+    "executiveSummary": "The product and growth team reviewed early beta metrics for the new AI Summarizer feature, revealing a 42% week-over-week retention jump. The team decided to introduce an interactive onboarding walkthrough, implement a freemium viral referral loop with extra audio transcription minutes, and launch a Product Hunt campaign on September 15th.",
+    "keyDecisions": [
+      {
+        "decision": "Introduce a 3-step interactive onboarding tooltip tour for new users",
+        "impact": "High Impact",
+        "rationale": "Reduces user churn at the audio upload step from 28% to an estimated sub-10%."
+      },
+      {
+        "decision": "Launch Referral Program: 'Give 60 min of AI Transcription, Get 60 min'",
+        "impact": "High Impact",
+        "rationale": "Creates a natural viral loop among product managers and remote team leads."
+      },
+      {
+        "decision": "Product Hunt and Hacker News Launch confirmed for September 15",
+        "impact": "Medium Impact",
+        "rationale": "Synchronized launch with the v2.0 bright aesthetic UI refresh."
+      }
+    ],
+    "actionItems": [
+      {
+        "id": "act-201",
+        "task": "Deliver high-fidelity Figma prototypes for the onboarding tooltip and referral modal",
+        "assignee": "Aisha Patel",
+        "priority": "High",
+        "dueDate": "2026-08-27",
+        "completed": false
+      },
+      {
+        "id": "act-202",
+        "task": "Build backend referral code generation and credit tracking endpoints",
+        "assignee": "Jordan Reed",
+        "priority": "High",
+        "dueDate": "2026-09-02",
+        "completed": false
+      },
+      {
+        "id": "act-203",
+        "task": "Prepare Product Hunt maker comment, gallery assets, and influencer preview list",
+        "assignee": "Liam Vance",
+        "priority": "Medium",
+        "dueDate": "2026-09-08",
+        "completed": false
+      },
+      {
+        "id": "act-204",
+        "task": "Set up Mixpanel tracking funnels for audio upload to summary export conversion",
+        "assignee": "Jessica Taylor",
+        "priority": "Medium",
+        "dueDate": "2026-08-29",
+        "completed": true
+      }
+    ],
+    "topics": [
+      { "name": "Beta Cohort Metrics & User Feedback Review", "time": "00:00 - 05:20" },
+      { "name": "UI/UX Friction Points & Onboarding Redesign", "time": "05:21 - 11:15" },
+      { "name": "Viral Referral Mechanics & Pricing Tier Balance", "time": "11:16 - 15:30" },
+      { "name": "Go-to-Market Launch Timelines", "time": "15:31 - 18:40" }
+    ],
+    "transcript": [
+      { "time": "00:10", "speaker": "Jessica Taylor", "text": "Welcome team! The initial numbers from our 500-user beta are in, and the 7-day retention jumped from 22% to 42% once users generated their first meeting summary." },
+      { "time": "01:25", "speaker": "Liam Vance", "text": "Those numbers are fantastic. However, we noticed a drop-off on day 1 where 28% of users upload an audio file but don't explore the Action Items tab or AI Copilot." },
+      { "time": "03:10", "speaker": "Aisha Patel", "text": "I've drafted a streamlined 3-step pulse tooltip that highlights the key features right after the first summary finishes. It feels very smooth and non-intrusive." },
+      { "time": "05:45", "speaker": "Jordan Reed", "text": "From engineering, we can integrate Aisha's tooltips in less than two days. We just need the final SVGs and copy." },
+      { "time": "08:15", "speaker": "Liam Vance", "text": "For organic growth, let's add a referral loop: invite a coworker and both get 60 free transcription minutes. That will spread quickly within remote teams." },
+      { "time": "11:30", "speaker": "Jessica Taylor", "text": "I love that idea Liam. Let's greenlight the referral program. Jordan, how long will the credit tracking take?" },
+      { "time": "12:10", "speaker": "Jordan Reed", "text": "We can build the credit ledger in PostgreSQL and test it by early next week." },
+      { "time": "15:00", "speaker": "Jessica Taylor", "text": "Target launch date on Product Hunt will be Tuesday, September 15. Let's execute on all fronts!" }
+    ]
+  },
+  {
+    "id": "sample-client-kickoff-3",
+    "title": "💼 Fintech Client Portal Discovery & Requirements Kickoff",
+    "date": "2026-08-22",
+    "duration": "31m 10s",
+    "durationSeconds": 1870,
+    "speakers": ["Michael Scott (Account Executive)", "Rachel Green (Solutions Architect)", "Carlos Santana (Client VP Tech)", "Maya Lin (Compliance Officer)"],
+    "sentiment": "Constructive & Security-Focused",
+    "sentimentScore": 88,
+    "wordCount": 2150,
+    "executiveSummary": "Kickoff discovery meeting with Apex Financial regarding their enterprise meeting intelligence integration. Key compliance requirements were clarified, including SOC2 Type II, zero-data-retention AI processing policies, and single sign-on (SAML/Okta) authentication. A 4-week proof of concept timeline was approved with milestones defined.",
+    "keyDecisions": [
+      {
+        "decision": "All AI summaries must operate under Zero Data Retention (ZDR) enterprise agreements",
+        "impact": "Critical",
+        "rationale": "Mandated by client's strict financial regulatory compliance and GDPR/CCPA standards."
+      },
+      {
+        "decision": "Implement Okta SAML 2.0 SSO with Role-Based Access Control (RBAC)",
+        "impact": "High Impact",
+        "rationale": "Enables seamless enterprise IT governance and automatic employee deprovisioning."
+      },
+      {
+        "decision": "4-Week Proof of Concept (PoC) approved starting September 1",
+        "impact": "High Impact",
+        "rationale": "Validates transcription accuracy on noisy audio and executive dashboard usability."
+      }
+    ],
+    "actionItems": [
+      {
+        "id": "act-301",
+        "task": "Execute Mutual NDA and send Vendor Security Assessment Questionnaire (VSAQ)",
+        "assignee": "Michael Scott",
+        "priority": "High",
+        "dueDate": "2026-08-25",
+        "completed": true
+      },
+      {
+        "id": "act-302",
+        "task": "Deliver SOC2 Type II report and HIPAA/GDPR compliance addendum to Maya Lin",
+        "assignee": "Rachel Green",
+        "priority": "High",
+        "dueDate": "2026-08-28",
+        "completed": false
+      },
+      {
+        "id": "act-303",
+        "task": "Provision sandbox staging environment with SAML test credentials",
+        "assignee": "Rachel Green",
+        "priority": "Medium",
+        "dueDate": "2026-08-31",
+        "completed": false
+      },
+      {
+        "id": "act-304",
+        "task": "Provide 10 sample recorded financial earnings calls for transcription benchmark test",
+        "assignee": "Carlos Santana",
+        "priority": "Medium",
+        "dueDate": "2026-09-02",
+        "completed": false
+      }
+    ],
+    "topics": [
+      { "name": "Introductions & Project Scope Overview", "time": "00:00 - 06:15" },
+      { "name": "Data Privacy, ZDR & SOC2 Compliance", "time": "06:16 - 15:40" },
+      { "name": "SAML SSO & Enterprise RBAC Architecture", "time": "15:41 - 23:20" },
+      { "name": "PoC Success Criteria & 4-Week Milestone Timeline", "time": "23:21 - 31:10" }
+    ],
+    "transcript": [
+      { "time": "00:15", "speaker": "Michael Scott", "text": "Good morning Carlos and Maya! We are thrilled to kick off our discovery session for integrating automated meeting intelligence at Apex Financial." },
+      { "time": "01:10", "speaker": "Carlos Santana", "text": "Thanks Michael. We host over 400 executive and advisory meetings per week. Capturing action items automatically while maintaining ironclad data security is our #1 priority." },
+      { "time": "03:40", "speaker": "Maya Lin", "text": "From the compliance side, we need full assurance that meeting audio and transcripts are never stored on external servers or used to train third-party AI models." },
+      { "time": "05:00", "speaker": "Rachel Green", "text": "Absolutely Maya. We support enterprise Zero Data Retention (ZDR) where audio files are processed in ephemeral memory and immediately wiped upon summary generation. We also provide end-to-end AES-256 encryption." },
+      { "time": "08:30", "speaker": "Maya Lin", "text": "That is exactly what our security committee requires. Please forward your latest SOC2 Type II audit report." },
+      { "time": "12:15", "speaker": "Carlos Santana", "text": "We also need Okta SAML 2.0 integration so department heads only see summaries from their respective teams." },
+      { "time": "16:40", "speaker": "Rachel Green", "text": "Our RBAC system supports active directory group mapping out of the box. We can configure your test tenant in our staging sandbox." },
+      { "time": "22:10", "speaker": "Michael Scott", "text": "Let's align on the PoC timeline: 4 weeks starting September 1st, measuring transcription accuracy, summary clarity, and security validation." },
+      { "time": "28:50", "speaker": "Carlos Santana", "text": "Sounds like a solid plan. I'll supply 10 recorded sample calls for the initial benchmark." }
+    ]
+  }
+]
