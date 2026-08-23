@@ -1,571 +1,884 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="teal-calm">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SynapseAI • Bright AI Meeting Summarizer</title>
-  <meta name="description" content="Transcribe meeting audio, extract key decisions, track interactive action items, and chat with AI Copilot using free AI tools.">
+  <title>AI Meeting Summarizer • Executive Intelligence</title>
+  <meta name="description" content="AI Meeting Summarizer - Automated audio transcription, executive summaries, key decisions, and action items with a modern Teal Calm aesthetic.">
+  
+  <!-- Google Fonts: Poppins & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6.5.1 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- App Stylesheet -->
   <link rel="stylesheet" href="/static/css/styles.css">
 </head>
 <body>
-  <!-- Ambient background glow elements -->
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
-  <div class="ambient-glow glow-3"></div>
-
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <div class="nav-container">
-      <div class="brand">
-        <div class="brand-icon">
-          <i class="fa-solid fa-bolt"></i>
+  <!-- Top Application Header -->
+  <header class="app-header" id="appHeader">
+    <div class="header-left">
+      <div class="brand-badge" id="brandLogoBtn" title="Back to Home Dashboard">
+        <div class="brand-icon-circle">
+          <i class="fa-solid fa-microphone"></i>
         </div>
-        <div class="brand-text">
-          <span class="brand-title">Synapse<span class="highlight">AI</span></span>
-          <span class="brand-tag">Meeting Intelligence</span>
-        </div>
+        <h1 class="brand-title">AI Meeting Summarizer</h1>
       </div>
+    </div>
 
-      <div class="nav-actions">
-        <button id="providerBadge" class="provider-pill" title="Click to change AI Engine">
-          <span class="status-dot online"></span>
-          <span id="currentProviderLabel">AI: Groq / Free Engine</span>
-          <i class="fa-solid fa-sliders pill-icon"></i>
-        </button>
+    <div class="header-right">
+      <!-- Dark / Light Theme Toggle -->
+      <button class="header-icon-btn" id="btnThemeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+      </button>
 
-        <button id="btnFreeAiGuide" class="btn-secondary-nav" title="Learn about Free AI Tools">
-          <i class="fa-solid fa-gift"></i>
-          <span>Free AI Tools</span>
-        </button>
-
-        <button id="btnToggleHistory" class="btn-icon-nav" title="View Meeting History">
-          <i class="fa-solid fa-clock-rotate-left"></i>
-          <span id="historyCountBadge" class="badge-count">3</span>
-        </button>
-
-        <button id="btnSettingsModal" class="btn-icon-nav" title="Settings & API Keys">
-          <i class="fa-solid fa-gear"></i>
-        </button>
-      </div>
+      <!-- User Profile Avatar Button -->
+      <button class="header-profile-btn" id="btnUserProfile" title="User Profile & Workspace Stats" aria-label="User profile">
+        <i class="fa-solid fa-circle-user"></i>
+      </button>
     </div>
   </header>
 
-  <!-- Main App Container -->
-  <main class="main-content">
+  <!-- Main Application Layout Container -->
+  <div class="app-layout">
     
-    <!-- Hero Banner -->
-    <section class="hero-section">
-      <div class="hero-badge">
-        <i class="fa-solid fa-sparkles"></i>
-        <span>AI-Powered Audio Transcription & Action Summaries</span>
-      </div>
-      <h1 class="hero-title">
-        Turn Audio Chaos into <span class="gradient-text">Actionable Brilliance</span>
-      </h1>
-      <p class="hero-subtitle">
-        Upload meeting recordings, capture live speech, or pick a sample. Extract instant executive summaries, strategic decisions, and assigned tasks in seconds.
-      </p>
-    </section>
-
-    <!-- Studio Input Card -->
-    <section class="studio-card">
-      <div class="input-tabs">
-        <button class="tab-btn active" data-tab="uploadTab">
-          <i class="fa-solid fa-cloud-arrow-up"></i>
-          <span>Upload Audio</span>
-        </button>
-        <button class="tab-btn" data-tab="recordTab">
-          <i class="fa-solid fa-microphone-lines"></i>
-          <span>Live Record</span>
-        </button>
-        <button class="tab-btn" data-tab="pasteTab">
-          <i class="fa-solid fa-file-lines"></i>
-          <span>Paste Transcript</span>
-        </button>
-        <button class="tab-btn" data-tab="samplesTab">
-          <i class="fa-solid fa-layer-group"></i>
-          <span>Sample Meetings</span>
-        </button>
-      </div>
-
-      <div class="tab-content-wrapper">
-        <!-- 1. Upload Audio Tab -->
-        <div id="uploadTab" class="tab-pane active">
-          <div class="drop-zone" id="dropZone">
-            <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg,.aac,.flac" hidden>
-            <div class="drop-zone-icon">
-              <i class="fa-solid fa-file-audio"></i>
-            </div>
-            <h3 class="drop-title">Drag & Drop your meeting audio here</h3>
-            <p class="drop-hint">Supports MP3, WAV, M4A, WEBM, OGG (Up to 100MB)</p>
-            <button class="btn-gradient-small" onclick="document.getElementById('audioFileInput').click()">
-              <i class="fa-solid fa-folder-open"></i> Browse Files
+    <!-- Left Navigation Sidebar -->
+    <aside class="app-sidebar" id="appSidebar">
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link active" data-view="home" id="navHome">
+              <i class="fa-solid fa-house nav-icon"></i>
+              <span class="nav-label">Home</span>
             </button>
-          </div>
-
-          <div id="selectedFileInfo" class="selected-file-card hidden">
-            <div class="file-card-details">
-              <i class="fa-solid fa-file-waveform file-icon"></i>
-              <div>
-                <h4 id="selectedFileName" class="file-name">recording.mp3</h4>
-                <span id="selectedFileSize" class="file-meta">4.2 MB • Audio Ready</span>
-              </div>
-            </div>
-            <button id="btnRemoveFile" class="btn-text-danger" title="Remove file">
-              <i class="fa-solid fa-xmark"></i>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="transcript" id="navTranscript">
+              <i class="fa-solid fa-file-lines nav-icon"></i>
+              <span class="nav-label">Transcript</span>
             </button>
-          </div>
-        </div>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="summary" id="navSummary">
+              <i class="fa-solid fa-list-ul nav-icon"></i>
+              <span class="nav-label">Summary</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="decisions" id="navDecisions">
+              <i class="fa-solid fa-circle-dot nav-icon"></i>
+              <span class="nav-label">Key Decisions</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="actions" id="navActions">
+              <i class="fa-solid fa-square-check nav-icon"></i>
+              <span class="nav-label">Action Items</span>
+            </button>
+          </li>
+        </ul>
 
-        <!-- 2. Live Record Tab -->
-        <div id="recordTab" class="tab-pane">
-          <div class="recorder-container">
-            <div class="recorder-visualizer-box">
-              <canvas id="visualizerCanvas" width="640" height="120"></canvas>
-              <div class="record-timer-display" id="recordTimer">00:00</div>
-              <div class="recording-status-text" id="recordStatus">Click record to start live speech capture</div>
-            </div>
+        <div class="sidebar-divider"></div>
 
-            <div class="recorder-controls">
-              <button id="btnStartRecord" class="btn-record-main">
-                <i class="fa-solid fa-microphone"></i>
-                <span id="recordBtnLabel">Start Recording</span>
-              </button>
-              <button id="btnStopRecord" class="btn-record-secondary hidden">
-                <i class="fa-solid fa-stop"></i> Stop & Process
-              </button>
-              <button id="btnCancelRecord" class="btn-record-cancel hidden">
-                <i class="fa-solid fa-trash-can"></i> Cancel
-              </button>
-            </div>
-          </div>
-        </div>
+        <ul class="nav-list nav-bottom">
+          <li class="nav-item">
+            <button class="nav-link" data-view="settings" id="navSettings">
+              <i class="fa-solid fa-gear nav-icon"></i>
+              <span class="nav-label">Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </aside>
 
-        <!-- 3. Paste Transcript Tab -->
-        <div id="pasteTab" class="tab-pane">
-          <div class="paste-container">
-            <label for="transcriptTextInput" class="form-label">
-              <i class="fa-solid fa-align-left"></i> Paste Raw Meeting Notes or Dialogue
-            </label>
-            <textarea id="transcriptTextInput" class="form-textarea" placeholder="Format example:&#10;Sarah: Let's finalize the Kubernetes migration date.&#10;David: We are ready for rollout next Tuesday.&#10;Elena: I will run the load test benchmark."></textarea>
-            <div class="textarea-footer">
-              <span id="transcriptWordCount">0 words</span>
-              <button id="btnClearText" class="btn-text-muted">Clear</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Sample Meetings Tab -->
-        <div id="samplesTab" class="tab-pane">
-          <div class="samples-grid" id="samplesContainer">
-            <!-- Dynamically populated from /api/sample-meetings -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Process Action Bar -->
-      <div class="studio-footer">
-        <div class="footer-left">
-          <div class="engine-indicator">
-            <i class="fa-solid fa-microchip"></i>
-            <span>Engine: <strong id="footerEngineName">Groq Whisper + Llama 3.3 (Free)</strong></span>
-          </div>
-        </div>
-        <button id="btnProcessMeeting" class="btn-generate-primary">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>Summarize Meeting</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Processing Loader Card -->
-    <section id="processingCard" class="processing-card hidden">
-      <div class="processing-inner">
-        <div class="pulse-ring">
-          <i class="fa-solid fa-brain-circuit brain-icon"></i>
-        </div>
-        <h2 class="processing-title">Synthesizing Meeting Intelligence</h2>
-        <p id="processingStepText" class="processing-subtitle">Transcribing audio with Whisper AI...</p>
+    <!-- Main Workspace Content Area -->
+    <main class="app-main-content" id="appMainContent">
+      
+      <!-- ========================================================
+           VIEW 1: HOME DASHBOARD (Matches Image 1)
+           ======================================================== -->
+      <section class="view-panel active" id="viewHome">
         
-        <div class="stepper-progress">
-          <div class="step-item active" id="step1">
-            <div class="step-circle"><i class="fa-solid fa-headphones"></i></div>
-            <span>Audio Ingestion</span>
-          </div>
-          <div class="step-line" id="line1"></div>
-          <div class="step-item" id="step2">
-            <div class="step-circle"><i class="fa-solid fa-wave-square"></i></div>
-            <span>Whisper ASR</span>
-          </div>
-          <div class="step-line" id="line2"></div>
-          <div class="step-item" id="step3">
-            <div class="step-circle"><i class="fa-solid fa-list-check"></i></div>
-            <span>Action Mining</span>
-          </div>
-          <div class="step-line" id="line3"></div>
-          <div class="step-item" id="step4">
-            <div class="step-circle"><i class="fa-solid fa-star"></i></div>
-            <span>Ready</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dashboard Results Section -->
-    <section id="resultsSection" class="results-section hidden">
-      <!-- Meeting Header Card -->
-      <div class="meeting-header-card">
-        <div class="meeting-header-top">
-          <div class="title-meta-group">
-            <h2 id="meetingTitle" class="meeting-title">⚡ Q3 Cloud Migration & Architecture Sync</h2>
-            <div class="meeting-tags-row">
-              <span class="meta-tag date-tag"><i class="fa-regular fa-calendar"></i> <span id="metaDate">2026-08-22</span></span>
-              <span class="meta-tag duration-tag"><i class="fa-regular fa-clock"></i> <span id="metaDuration">24m 15s</span></span>
-              <span class="meta-tag words-tag"><i class="fa-solid fa-file-lines"></i> <span id="metaWords">1,840 words</span></span>
-              <span id="metaSentimentBadge" class="meta-tag sentiment-tag"><i class="fa-solid fa-smile-beam"></i> Highly Productive (92%)</span>
+        <!-- Upload Meeting Audio Card -->
+        <div class="dashboard-card upload-card" id="uploadMeetingCard">
+          <div class="card-header-simple">
+            <h2 class="card-title-main">Upload Meeting Audio</h2>
+            <div class="sample-pills-row">
+              <span class="sample-pills-label"><i class="fa-solid fa-bolt"></i> Quick Demo:</span>
+              <button class="btn-sample-pill" data-sample-idx="0">Sprint Planning</button>
+              <button class="btn-sample-pill" data-sample-idx="1">Product Launch</button>
+              <button class="btn-sample-pill" data-sample-idx="2">Executive Sync</button>
             </div>
           </div>
 
-          <div class="export-actions-group">
-            <button id="btnCopySlack" class="btn-action-pill" title="Copy formatted Markdown for Slack">
-              <i class="fa-brands fa-slack"></i> Copy for Slack
-            </button>
-            <button id="btnExportMarkdown" class="btn-action-pill" title="Download Markdown document">
-              <i class="fa-solid fa-file-arrow-down"></i> Export .MD
-            </button>
-            <button id="btnExportJson" class="btn-action-pill" title="Download raw JSON">
-              <i class="fa-solid fa-code"></i> JSON
-            </button>
-            <button id="btnPrintReport" class="btn-action-pill btn-action-accent" title="Print or save as PDF">
-              <i class="fa-solid fa-print"></i> Print / PDF
-            </button>
-          </div>
-        </div>
-
-        <!-- Participants Row -->
-        <div class="participants-box">
-          <span class="participants-label"><i class="fa-solid fa-users"></i> Identified Speakers:</span>
-          <div id="speakersContainer" class="speakers-chips-list">
-            <!-- Chips generated dynamically -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Dashboard Main Body with Tabs -->
-      <div class="dashboard-grid">
-        <!-- Main Left Column -->
-        <div class="dashboard-left">
-          <div class="dashboard-nav-tabs">
-            <button class="dash-tab active" data-dash="overviewTab">
-              <i class="fa-solid fa-compass"></i> Overview
-            </button>
-            <button class="dash-tab" data-dash="decisionsTab">
-              <i class="fa-solid fa-bullseye"></i> Key Decisions
-              <span id="decisionsCountBadge" class="tab-count-pill">3</span>
-            </button>
-            <button class="dash-tab" data-dash="actionsTab">
-              <i class="fa-solid fa-circle-check"></i> Action Items
-              <span id="actionsCountBadge" class="tab-count-pill">4</span>
-            </button>
-            <button class="dash-tab" data-dash="transcriptTab">
-              <i class="fa-solid fa-comments"></i> Transcript
-            </button>
-          </div>
-
-          <div class="dash-content-container">
-            <!-- 1. Overview Tab -->
-            <div id="overviewTab" class="dash-pane active">
-              <div class="content-block">
-                <div class="block-header">
-                  <h3><i class="fa-solid fa-quote-left icon-accent"></i> Executive Summary</h3>
-                  <button class="btn-icon-copy" id="btnCopySummary" title="Copy summary"><i class="fa-regular fa-copy"></i></button>
-                </div>
-                <p id="executiveSummaryText" class="executive-summary-content">
-                  Loading summary...
-                </p>
+          <div class="upload-dropzone" id="uploadDropzone">
+            <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg,.aac,.flac" hidden>
+            
+            <div class="dropzone-inner">
+              <div class="cloud-icon-circle">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <p class="dropzone-text">Drag &amp; drop your audio file here</p>
+              <span class="dropzone-or">or</span>
+              
+              <div class="upload-actions-row">
+                <button type="button" class="btn-primary-teal" id="btnBrowseFiles">
+                  Browse Files
+                </button>
+                <button type="button" class="btn-secondary-record" id="btnToggleRecordMode" title="Record live microphone speech">
+                  <i class="fa-solid fa-microphone-lines"></i> <span id="recordModeLabel">Record Live</span>
+                </button>
               </div>
 
-              <div class="content-block">
-                <div class="block-header">
-                  <h3><i class="fa-solid fa-timeline icon-accent"></i> Agenda & Topics Timeline</h3>
-                </div>
-                <div id="topicsTimelineContainer" class="topics-timeline">
-                  <!-- Generated dynamically -->
-                </div>
+              <p class="dropzone-hint">Supported formats: MP3, WAV, M4A | Max size: 200MB</p>
+            </div>
+          </div>
+
+          <!-- Active Recording Container (Hidden by default) -->
+          <div class="live-recording-bar hidden" id="liveRecordingBar">
+            <div class="record-indicator-live">
+              <span class="pulsing-dot"></span>
+              <span class="record-text">Recording Live Meeting Audio...</span>
+              <span class="record-timer" id="recordLiveTimer">00:00</span>
+            </div>
+            <div class="record-controls-row">
+              <button class="btn-danger-stop" id="btnStopLiveRecord">
+                <i class="fa-solid fa-stop"></i> Stop &amp; Summarize
+              </button>
+              <button class="btn-cancel-record" id="btnCancelLiveRecord">
+                <i class="fa-solid fa-xmark"></i> Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Audio Player & File Status (Shows when audio file is loaded) -->
+          <div class="audio-player-container" id="audioPlayerContainer">
+            <div class="audio-track-info">
+              <div class="track-icon">
+                <i class="fa-solid fa-file-audio"></i>
+              </div>
+              <div class="track-meta">
+                <h4 class="track-name" id="audioTrackName">sprint_planning_sync.mp3</h4>
+                <span class="track-status" id="audioTrackStatus">Ready • 25:48 duration</span>
               </div>
             </div>
 
-            <!-- 2. Key Decisions Tab -->
-            <div id="decisionsTab" class="dash-pane">
-              <div class="content-block">
-                <div class="block-header">
-                  <h3><i class="fa-solid fa-award icon-accent"></i> Strategic Decisions Agreed</h3>
-                </div>
-                <div id="decisionsListContainer" class="decisions-cards-list">
-                  <!-- Generated dynamically -->
-                </div>
+            <div class="audio-playback-controls">
+              <button class="btn-audio-play" id="btnPlayPauseAudio" title="Play / Pause Audio">
+                <i class="fa-solid fa-play" id="playPauseIcon"></i>
+              </button>
+              <span class="time-label" id="audioCurrentTime">00:00</span>
+              <input type="range" class="audio-seekbar" id="audioSeekbar" min="0" max="1548" value="0" step="1">
+              <span class="time-label" id="audioTotalDuration">25:48</span>
+              
+              <div class="volume-control">
+                <i class="fa-solid fa-volume-high" id="volumeIcon"></i>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="0.8">
               </div>
             </div>
+            <audio id="html5AudioPlayer" preload="metadata" hidden></audio>
+          </div>
 
-            <!-- 3. Action Items Tab -->
-            <div id="actionsTab" class="dash-pane">
-              <div class="content-block">
-                <div class="block-header">
-                  <div>
-                    <h3><i class="fa-solid fa-square-check icon-accent"></i> Interactive Tasks & Ownership</h3>
-                    <p class="block-subtitle">Check off completed deliverables. Changes are automatically saved.</p>
-                  </div>
-                  <button id="btnOpenAddTaskModal" class="btn-gradient-small">
-                    <i class="fa-solid fa-plus"></i> Add Action Item
+          <!-- Processing Progress Loader -->
+          <div class="processing-banner hidden" id="processingBanner">
+            <div class="processing-spinner">
+              <i class="fa-solid fa-circle-notch fa-spin"></i>
+            </div>
+            <div class="processing-info">
+              <h4 class="processing-status-title" id="processingStatusTitle">AI Processing In Progress...</h4>
+              <p class="processing-status-desc" id="processingStatusDesc">Transcribing audio with Whisper AI &amp; generating executive insights...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Main Intelligence Grid -->
+        <div class="dashboard-intelligence-grid">
+          
+          <!-- LEFT COLUMN: Transcript & Key Decisions -->
+          <div class="grid-column column-left">
+            
+            <!-- Transcript Card -->
+            <div class="dashboard-card card-transcript" id="transcriptCard">
+              <div class="card-header-bar">
+                <div class="header-title-badge color-green">
+                  <i class="fa-solid fa-file-lines header-icon"></i>
+                  <h3 class="card-title">Transcript</h3>
+                </div>
+                <div class="header-tools">
+                  <button class="btn-card-tool" id="btnCopyTranscript" title="Copy full transcript">
+                    <i class="fa-regular fa-copy"></i>
                   </button>
                 </div>
+              </div>
 
-                <div id="actionItemsListContainer" class="action-items-list">
-                  <!-- Generated dynamically -->
-                </div>
+              <!-- Search Transcript Input -->
+              <div class="transcript-search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="transcriptSearchBox" class="transcript-search-input" placeholder="Search transcript...">
+                <button class="btn-clear-search hidden" id="btnClearTranscriptSearch" title="Clear search">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <!-- Transcript Dialogue List -->
+              <div class="transcript-scroll-area" id="transcriptScrollArea">
+                <!-- Dynamically populated dialogue lines -->
               </div>
             </div>
 
-            <!-- 4. Transcript Tab -->
-            <div id="transcriptTab" class="dash-pane">
-              <div class="content-block">
-                <div class="block-header">
-                  <h3><i class="fa-solid fa-microphone-lines icon-accent"></i> Full Time-Stamped Dialogue</h3>
-                  <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="transcriptSearchInput" placeholder="Search transcript...">
+            <!-- Key Decisions Card -->
+            <div class="dashboard-card card-decisions" id="keyDecisionsCard">
+              <div class="card-header-bar">
+                <div class="header-title-badge color-teal">
+                  <i class="fa-solid fa-circle-check header-icon"></i>
+                  <h3 class="card-title">Key Decisions</h3>
+                </div>
+                <div class="header-tools">
+                  <button class="btn-card-tool" id="btnAddDecisionBtn" title="Add a custom decision">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                  <button class="btn-card-tool" id="btnCopyDecisions" title="Copy key decisions">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="decisions-body">
+                <ul class="decisions-bullet-list" id="decisionsBulletList">
+                  <!-- Dynamically populated decision bullets -->
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Summary & Action Items -->
+          <div class="grid-column column-right">
+            
+            <!-- Summary Card -->
+            <div class="dashboard-card card-summary" id="summaryCard">
+              <div class="card-header-bar">
+                <div class="header-title-badge color-purple">
+                  <i class="fa-solid fa-clipboard-list header-icon"></i>
+                  <h3 class="card-title">Summary</h3>
+                </div>
+                <div class="header-tools">
+                  <div class="summary-length-pills" id="summaryLengthSelector">
+                    <button class="len-pill" data-length="short">Short</button>
+                    <button class="len-pill active" data-length="medium">Medium</button>
+                    <button class="len-pill" data-length="detailed">Detailed</button>
                   </div>
+                  <button class="btn-card-tool" id="btnCopySummary" title="Copy summary text">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
                 </div>
-                <div id="transcriptDialogueContainer" class="transcript-dialogue-list">
-                  <!-- Generated dynamically -->
+              </div>
+
+              <div class="summary-body">
+                <p class="summary-paragraph" id="executiveSummaryParagraph">
+                  The team reviewed the project progress. The development of the core module is complete and testing is in progress. The beta version is planned for release next week. Marketing strategy and client feedback were also discussed.
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Items Card -->
+            <div class="dashboard-card card-actions" id="actionItemsCard">
+              <div class="card-header-bar">
+                <div class="header-title-badge color-orange">
+                  <i class="fa-solid fa-list-check header-icon"></i>
+                  <h3 class="card-title">Action Items</h3>
                 </div>
+                <div class="header-tools">
+                  <button class="btn-card-action-add" id="btnOpenAddTaskModal">
+                    <i class="fa-solid fa-plus"></i> Add Task
+                  </button>
+                </div>
+              </div>
+
+              <div class="action-items-table-wrapper">
+                <table class="action-table" id="actionItemsTable">
+                  <thead>
+                    <tr>
+                      <th class="th-task">Task</th>
+                      <th class="th-owner">Owner</th>
+                      <th class="th-date">Due Date</th>
+                      <th class="th-action"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="actionItemsTableBody">
+                    <!-- Dynamically populated action item rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Bottom Status Bar / Footer (Matches Image 1) -->
+        <div class="dashboard-footer-bar" id="dashboardFooterBar">
+          <div class="footer-meta-left">
+            <div class="meta-item">
+              <i class="fa-regular fa-clock meta-icon"></i>
+              <span>Audio duration: <strong id="footerAudioDuration">25:48</strong></span>
+            </div>
+            <div class="meta-separator">•</div>
+            <div class="meta-item">
+              <i class="fa-regular fa-calendar meta-icon"></i>
+              <span>Uploaded on: <strong id="footerUploadDate">22 Aug 2025, 10:30 AM</strong></span>
+            </div>
+          </div>
+
+          <div class="footer-actions-right">
+            <div class="download-dropdown-wrapper">
+              <button class="btn-download-report" id="btnDownloadReport">
+                <i class="fa-solid fa-download"></i>
+                <span>Download Report</span>
+                <i class="fa-solid fa-chevron-down btn-caret"></i>
+              </button>
+              <div class="download-menu hidden" id="downloadMenu">
+                <button class="download-menu-item" data-format="pdf">
+                  <i class="fa-solid fa-file-pdf icon-pdf"></i> Download PDF Report
+                </button>
+                <button class="download-menu-item" data-format="markdown">
+                  <i class="fa-solid fa-file-lines icon-md"></i> Export Markdown (.md)
+                </button>
+                <button class="download-menu-item" data-format="txt">
+                  <i class="fa-solid fa-file-text icon-txt"></i> Plain Text (.txt)
+                </button>
+                <button class="download-menu-item" data-format="json">
+                  <i class="fa-solid fa-code icon-json"></i> Structured JSON (.json)
+                </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Side: AI Meeting Copilot Panel -->
-        <aside class="dashboard-right">
-          <div class="copilot-card">
-            <div class="copilot-header">
-              <div class="copilot-title-group">
-                <div class="copilot-avatar">
-                  <i class="fa-solid fa-robot"></i>
-                </div>
-                <div>
-                  <h3 class="copilot-name">Meeting Copilot</h3>
-                  <span class="copilot-status">Grounded in this transcript</span>
-                </div>
-              </div>
-              <button id="btnClearChat" class="btn-icon-soft" title="Clear chat history">
-                <i class="fa-solid fa-rotate-left"></i>
-              </button>
-            </div>
+      </section>
 
-            <!-- Prompt Suggestions Chips -->
-            <div class="prompt-chips-row">
-              <button class="chip-btn" data-query="What are the next major deadlines?">⏰ Deadlines?</button>
-              <button class="chip-btn" data-query="List everyone's commitments.">👥 Who owns what?</button>
-              <button class="chip-btn" data-query="Summarize key technical risks.">⚠️ Risks discussed?</button>
-            </div>
-
-            <!-- Copilot Messages Area -->
-            <div id="copilotMessages" class="copilot-messages">
-              <div class="copilot-msg bot">
-                <div class="msg-bubble">
-                  👋 Hi! I'm your Meeting Copilot. Ask me anything about this session, deadlines, speaker quotes, or decisions!
-                </div>
-              </div>
-            </div>
-
-            <!-- Copilot Input Box -->
-            <form id="copilotForm" class="copilot-input-form">
-              <input type="text" id="copilotInput" placeholder="Ask a question about this meeting..." autocomplete="off">
-              <button type="submit" id="btnSendCopilot" class="btn-send-copilot">
-                <i class="fa-solid fa-paper-plane"></i>
-              </button>
-            </form>
+      <!-- ========================================================
+           VIEW 2: TRANSCRIPT FULL VIEW
+           ======================================================== -->
+      <section class="view-panel hidden" id="viewTranscript">
+        <div class="view-header-row">
+          <div>
+            <h2 class="view-title">Meeting Transcript</h2>
+            <p class="view-subtitle">Interactive, speaker-diarized full conversation record with audio synchronization</p>
           </div>
-        </aside>
-      </div>
-    </section>
+          <div class="view-header-actions">
+            <button class="btn-primary-teal-outline" id="btnExportTranscriptTxt">
+              <i class="fa-solid fa-download"></i> Export Transcript
+            </button>
+          </div>
+        </div>
 
-  </main>
+        <div class="dashboard-card full-view-card">
+          <div class="full-view-filter-bar">
+            <div class="search-field-large">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="fullTranscriptSearch" placeholder="Search spoken keywords, topics, or speaker names...">
+            </div>
+            <div class="speaker-filter-group" id="speakerFilterGroup">
+              <!-- Speaker chips dynamically populated -->
+            </div>
+          </div>
 
-  <!-- History Drawer Sidebar -->
-  <div id="historyDrawer" class="history-drawer">
-    <div class="drawer-header">
-      <div class="drawer-title">
-        <i class="fa-solid fa-clock-rotate-left"></i>
-        <span>Meeting History</span>
-      </div>
-      <button id="btnCloseHistory" class="btn-icon-soft">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
+          <div class="full-transcript-dialogue-list" id="fullTranscriptList">
+            <!-- Full transcript rendered here -->
+          </div>
+        </div>
+      </section>
 
-    <div class="drawer-search">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="historySearchInput" placeholder="Search past summaries...">
-    </div>
+      <!-- ========================================================
+           VIEW 3: SUMMARY FULL VIEW
+           ======================================================== -->
+      <section class="view-panel hidden" id="viewSummary">
+        <div class="view-header-row">
+          <div>
+            <h2 class="view-title">Executive Summary</h2>
+            <p class="view-subtitle">High-level synthesis, key takeaways, sentiment analytics, and meeting topics</p>
+          </div>
+          <div class="view-header-actions">
+            <button class="btn-primary-teal" id="btnCopyFullSummary">
+              <i class="fa-regular fa-copy"></i> Copy Summary
+            </button>
+          </div>
+        </div>
 
-    <div id="historyListContainer" class="history-list">
-      <!-- Generated dynamically -->
-    </div>
+        <div class="summary-full-grid">
+          <div class="dashboard-card">
+            <div class="card-header-bar">
+              <div class="header-title-badge color-purple">
+                <i class="fa-solid fa-file-contract header-icon"></i>
+                <h3 class="card-title">Comprehensive Overview</h3>
+              </div>
+            </div>
+            <div class="summary-full-text" id="fullSummaryText">
+              <!-- Rendered summary content -->
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-header-bar">
+              <div class="header-title-badge color-teal">
+                <i class="fa-solid fa-chart-pie header-icon"></i>
+                <h3 class="card-title">Meeting Analytics</h3>
+              </div>
+            </div>
+            <div class="analytics-card-body">
+              <div class="sentiment-metric-box">
+                <div class="sentiment-score-ring">
+                  <span class="score-val" id="metricSentimentVal">94%</span>
+                  <span class="score-lbl">Productivity</span>
+                </div>
+                <div class="sentiment-text-info">
+                  <h4 id="metricSentimentTitle">Constructive &amp; Goal-Oriented</h4>
+                  <p id="metricSentimentDesc">Strong alignment across participants with zero unresolved blockers detected.</p>
+                </div>
+              </div>
+
+              <div class="topics-pills-section">
+                <h4 class="section-micro-title"><i class="fa-solid fa-tags"></i> Discussed Topics:</h4>
+                <div class="topics-tags-list" id="fullTopicsTagsList">
+                  <!-- Topics dynamically populated -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 4: KEY DECISIONS FULL VIEW
+           ======================================================== -->
+      <section class="view-panel hidden" id="viewDecisions">
+        <div class="view-header-row">
+          <div>
+            <h2 class="view-title">Key Strategic Decisions</h2>
+            <p class="view-subtitle">Documented consensus, architectural agreements, and strategic pivots</p>
+          </div>
+          <div class="view-header-actions">
+            <button class="btn-primary-teal" id="btnAddFullDecisionBtn">
+              <i class="fa-solid fa-plus"></i> Add Decision
+            </button>
+          </div>
+        </div>
+
+        <div class="decisions-cards-container" id="fullDecisionsCardsList">
+          <!-- Full decision cards dynamically populated -->
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 5: ACTION ITEMS FULL VIEW
+           ======================================================== -->
+      <section class="view-panel hidden" id="viewActions">
+        <div class="view-header-row">
+          <div>
+            <h2 class="view-title">Action Items &amp; Ownership</h2>
+            <p class="view-subtitle">Interactive task tracker with real-time completion state, assignees, and deadlines</p>
+          </div>
+          <div class="view-header-actions">
+            <button class="btn-primary-teal" id="btnOpenFullAddTaskModal">
+              <i class="fa-solid fa-plus"></i> Add New Task
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-card full-view-card">
+          <div class="actions-view-toolbar">
+            <div class="filter-tabs-group" id="actionStatusFilter">
+              <button class="filter-tab active" data-filter="all">All Tasks (<span id="countAllTasks">0</span>)</button>
+              <button class="filter-tab" data-filter="pending">Pending (<span id="countPendingTasks">0</span>)</button>
+              <button class="filter-tab" data-filter="completed">Completed (<span id="countCompletedTasks">0</span>)</button>
+            </div>
+          </div>
+
+          <div class="action-items-table-wrapper">
+            <table class="action-table full-table" id="fullActionItemsTable">
+              <thead>
+                <tr>
+                  <th style="width: 40px;"></th>
+                  <th>Task Deliverable</th>
+                  <th>Owner</th>
+                  <th>Priority</th>
+                  <th>Due Date</th>
+                  <th style="width: 60px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="fullActionItemsTableBody">
+                <!-- Full table items dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 6: SETTINGS VIEW (Matches Image 2)
+           ======================================================== -->
+      <section class="view-panel hidden" id="viewSettings">
+        
+        <div class="settings-page-header">
+          <h2 class="settings-title">Settings</h2>
+          <p class="settings-subtitle">Customize your experience and preferences</p>
+        </div>
+
+        <div class="settings-page-grid">
+          
+          <!-- Left Column: Settings Configuration Cards List -->
+          <div class="settings-options-column">
+            
+            <!-- 1. Language -->
+            <div class="setting-item-card">
+              <div class="setting-item-left">
+                <div class="setting-icon-box box-blue">
+                  <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="setting-text">
+                  <h4 class="setting-label">Language</h4>
+                  <p class="setting-hint">Choose the language for summaries and interface.</p>
+                </div>
+              </div>
+              <div class="setting-item-right">
+                <select class="setting-select" id="settingLanguage">
+                  <option value="en" selected>English</option>
+                  <option value="es">Spanish (Español)</option>
+                  <option value="fr">French (Français)</option>
+                  <option value="de">German (Deutsch)</option>
+                  <option value="hi">Hindi (हिंदी)</option>
+                  <option value="ja">Japanese (日本語)</option>
+                  <option value="zh">Chinese (中文)</option>
+                  <option value="pt">Portuguese (Português)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 2. Summary Length -->
+            <div class="setting-item-card">
+              <div class="setting-item-left">
+                <div class="setting-icon-box box-purple">
+                  <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <div class="setting-text">
+                  <h4 class="setting-label">Summary Length</h4>
+                  <p class="setting-hint">Select how detailed you want the summary to be.</p>
+                </div>
+              </div>
+              <div class="setting-item-right">
+                <select class="setting-select" id="settingSummaryLength">
+                  <option value="short">Short</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="detailed">Detailed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 3. Include Timestamps -->
+            <div class="setting-item-card">
+              <div class="setting-item-left">
+                <div class="setting-icon-box box-green">
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+                <div class="setting-text">
+                  <h4 class="setting-label">Include Timestamps</h4>
+                  <p class="setting-hint">Show timestamps in the transcript.</p>
+                </div>
+              </div>
+              <div class="setting-item-right">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="settingIncludeTimestamps" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 4. Detect Speakers -->
+            <div class="setting-item-card">
+              <div class="setting-item-left">
+                <div class="setting-icon-box box-orange">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="setting-text">
+                  <h4 class="setting-label">Detect Speakers</h4>
+                  <p class="setting-hint">Identify and label different speakers in the meeting.</p>
+                </div>
+              </div>
+              <div class="setting-item-right">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="settingDetectSpeakers" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 5. Auto Highlight Key Points -->
+            <div class="setting-item-card">
+              <div class="setting-item-left">
+                <div class="setting-icon-box box-yellow">
+                  <i class="fa-regular fa-star"></i>
+                </div>
+                <div class="setting-text">
+                  <h4 class="setting-label">Auto Highlight Key Points</h4>
+                  <p class="setting-hint">Automatically highlight important points in the transcript.</p>
+                </div>
+              </div>
+              <div class="setting-item-right">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="settingAutoHighlight" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 6. Theme -->
+            <div class="setting-item-card">
+              <div class="setting-item-left">
+                <div class="setting-icon-box box-blue-palette">
+                  <i class="fa-solid fa-palette"></i>
+                </div>
+                <div class="setting-text">
+                  <h4 class="setting-label">Theme</h4>
+                  <p class="setting-hint">Choose your preferred app theme.</p>
+                </div>
+              </div>
+              <div class="setting-item-right">
+                <select class="setting-select" id="settingTheme">
+                  <option value="teal-calm" selected>Teal Calm (Recommended)</option>
+                  <option value="ocean-blue">Ocean Blue</option>
+                  <option value="emerald-green">Emerald Green</option>
+                  <option value="purple-delight">Purple Delight</option>
+                  <option value="warm-coral">Warm Coral</option>
+                  <option value="dark">Dark Theme</option>
+                  <option value="light">Classic Light</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 7. Download Format -->
+            <div class="setting-item-card">
+              <div class="setting-item-left">
+                <div class="setting-icon-box box-red">
+                  <i class="fa-solid fa-download"></i>
+                </div>
+                <div class="setting-text">
+                  <h4 class="setting-label">Download Format</h4>
+                  <p class="setting-hint">Select the format for downloading reports.</p>
+                </div>
+              </div>
+              <div class="setting-item-right">
+                <select class="setting-select" id="settingDownloadFormat">
+                  <option value="pdf" selected>PDF</option>
+                  <option value="markdown">Markdown (.md)</option>
+                  <option value="txt">Plain Text (.txt)</option>
+                  <option value="json">JSON (.json)</option>
+                  <option value="docx">DOCX Word Document</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 8. Clear All Data -->
+            <div class="setting-item-card">
+              <div class="setting-item-left">
+                <div class="setting-icon-box box-red-trash">
+                  <i class="fa-regular fa-trash-can"></i>
+                </div>
+                <div class="setting-text">
+                  <h4 class="setting-label">Clear All Data</h4>
+                  <p class="setting-hint">Permanently delete all uploaded files and transcripts.</p>
+                </div>
+              </div>
+              <div class="setting-item-right">
+                <button type="button" class="btn-outline-danger" id="btnClearAllData">
+                  Clear Data
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Explanatory Help Card (Matches Image 2) -->
+          <div class="settings-help-column">
+            <div class="settings-help-card">
+              <div class="help-card-header">
+                <div class="help-icon-circle">
+                  <i class="fa-solid fa-gear"></i>
+                </div>
+                <h3 class="help-card-title">What do these settings do?</h3>
+              </div>
+
+              <ul class="help-items-list">
+                <li>
+                  <strong>Language</strong>
+                  <span>Change the language for the app interface and generated summaries.</span>
+                </li>
+                <li>
+                  <strong>Summary Length</strong>
+                  <span>Choose short, medium, or detailed summaries based on your needs.</span>
+                </li>
+                <li>
+                  <strong>Include Timestamps</strong>
+                  <span>Add timestamps to the transcript to easily navigate the audio.</span>
+                </li>
+                <li>
+                  <strong>Detect Speakers</strong>
+                  <span>AI will identify different speakers and label them in the transcript.</span>
+                </li>
+                <li>
+                  <strong>Auto Highlight Key Points</strong>
+                  <span>Important points in the meeting will be highlighted automatically.</span>
+                </li>
+                <li>
+                  <strong>Theme</strong>
+                  <span>Switch between light and dark themes for better readability.</span>
+                </li>
+                <li>
+                  <strong>Download Format</strong>
+                  <span>Choose the file format for your meeting report.</span>
+                </li>
+                <li>
+                  <strong>Clear All Data</strong>
+                  <span>This will remove all your uploaded files and generated data.</span>
+                </li>
+              </ul>
+
+              <!-- Security Notice Box -->
+              <div class="security-notice-box">
+                <i class="fa-solid fa-lock security-lock-icon"></i>
+                <span>Your data is secure and never shared with anyone.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
   </div>
-  <div id="historyBackdrop" class="drawer-backdrop"></div>
 
-  <!-- Add Custom Action Item Modal -->
-  <div id="addTaskModal" class="modal-overlay hidden">
-    <div class="modal-card">
+  <!-- ========================================================
+       MODALS & OVERLAYS
+       ======================================================== -->
+
+  <!-- Add Action Item Modal -->
+  <div class="modal-backdrop hidden" id="addTaskModal">
+    <div class="modal-window">
       <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-plus-circle icon-accent"></i> Add Action Item</h3>
-        <button class="modal-close" onclick="document.getElementById('addTaskModal').classList.add('hidden')">&times;</button>
+        <h3 class="modal-title"><i class="fa-solid fa-square-check modal-icon-teal"></i> Add Action Item</h3>
+        <button class="btn-modal-close" id="btnCloseAddTaskModal" aria-label="Close modal">&times;</button>
       </div>
       <form id="addTaskForm" class="modal-form">
         <div class="form-group">
-          <label for="newTaskText">Deliverable / Task Name</label>
-          <input type="text" id="newTaskText" class="modal-input" placeholder="e.g. Finalize load test benchmark results" required>
+          <label class="form-label" for="taskTextInput">Deliverable / Task Description</label>
+          <input type="text" id="taskTextInput" class="form-input" placeholder="e.g. Fix critical bugs in authentication module" required>
         </div>
-        <div class="form-row">
+        <div class="form-row-2">
           <div class="form-group">
-            <label for="newTaskAssignee">Assignee</label>
-            <input type="text" id="newTaskAssignee" class="modal-input" placeholder="e.g. Sarah Chen" required>
+            <label class="form-label" for="taskOwnerInput">Owner</label>
+            <input type="text" id="taskOwnerInput" class="form-input" placeholder="e.g. Aarav / Priya" required>
           </div>
           <div class="form-group">
-            <label for="newTaskPriority">Priority</label>
-            <select id="newTaskPriority" class="modal-select">
-              <option value="High">High Priority</option>
-              <option value="Medium" selected>Medium Priority</option>
-              <option value="Low">Low Priority</option>
-            </select>
+            <label class="form-label" for="taskDueDateInput">Due Date</label>
+            <input type="text" id="taskDueDateInput" class="form-input" placeholder="e.g. 25 Aug 2025" required>
           </div>
         </div>
         <div class="form-group">
-          <label for="newTaskDueDate">Due Date</label>
-          <input type="text" id="newTaskDueDate" class="modal-input" placeholder="e.g. 2026-08-30 or Next Friday">
+          <label class="form-label" for="taskPriorityInput">Priority</label>
+          <select id="taskPriorityInput" class="form-input">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn-text" onclick="document.getElementById('addTaskModal').classList.add('hidden')">Cancel</button>
-          <button type="submit" class="btn-gradient-small">Add Task</button>
+        <div class="modal-actions">
+          <button type="button" class="btn-modal-cancel" id="btnCancelAddTask">Cancel</button>
+          <button type="submit" class="btn-primary-teal">Save Task</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Settings & API Key Modal -->
-  <div id="settingsModal" class="modal-overlay hidden">
-    <div class="modal-card settings-card">
+  <!-- Add Decision Modal -->
+  <div class="modal-backdrop hidden" id="addDecisionModal">
+    <div class="modal-window">
       <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-sliders icon-accent"></i> AI Engine Settings</h3>
-        <button class="modal-close" onclick="document.getElementById('settingsModal').classList.add('hidden')">&times;</button>
+        <h3 class="modal-title"><i class="fa-solid fa-circle-check modal-icon-teal"></i> Add Key Decision</h3>
+        <button class="btn-modal-close" id="btnCloseAddDecisionModal" aria-label="Close modal">&times;</button>
       </div>
-      <div class="modal-body">
-        <div class="settings-provider-group">
-          <label class="form-label">Select Active AI Provider:</label>
-          
-          <div class="provider-option-card active" data-provider="groq">
-            <div class="provider-radio-header">
-              <input type="radio" name="aiProvider" id="pGroq" value="groq" checked>
-              <label for="pGroq"><strong>Groq Cloud (100% Free)</strong> <span class="badge-free">Recommended</span></label>
-            </div>
-            <p class="provider-desc">Ultra-fast Whisper Large V3 ASR + Llama 3.3 70B structured intelligence at 500 tokens/sec.</p>
-            <div class="key-input-row">
-              <input type="password" id="groqApiKeyInput" class="modal-input" placeholder="Enter Groq API Key (gsk_...)">
-              <a href="https://console.groq.com/keys" target="_blank" class="link-get-key">Get Free Key <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-            </div>
-          </div>
-
-          <div class="provider-option-card" data-provider="gemini">
-            <div class="provider-radio-header">
-              <input type="radio" name="aiProvider" id="pGemini" value="gemini">
-              <label for="pGemini"><strong>Google Gemini 2.0 Flash (Free Tier)</strong></label>
-            </div>
-            <p class="provider-desc">Native multimodal audio understanding and rich reasoning via Google AI Studio.</p>
-            <div class="key-input-row">
-              <input type="password" id="geminiApiKeyInput" class="modal-input" placeholder="Enter Gemini API Key (AIza...)">
-              <a href="https://aistudio.google.com/app/apikey" target="_blank" class="link-get-key">Get Free Key <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-            </div>
-          </div>
-
-          <div class="provider-option-card" data-provider="demo">
-            <div class="provider-radio-header">
-              <input type="radio" name="aiProvider" id="pDemo" value="demo">
-              <label for="pDemo"><strong>Smart Built-in Offline Engine (Zero Key Needed)</strong></label>
-            </div>
-            <p class="provider-desc">Instant evaluation mode with embedded multi-speaker intelligence and sample meeting library.</p>
-          </div>
+      <form id="addDecisionForm" class="modal-form">
+        <div class="form-group">
+          <label class="form-label" for="decisionTextInput">Decision Summary</label>
+          <input type="text" id="decisionTextInput" class="form-input" placeholder="e.g. Release beta version next week" required>
         </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-modal-cancel" id="btnCancelAddDecision">Cancel</button>
+          <button type="submit" class="btn-primary-teal">Add Decision</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Clear Data Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="clearDataConfirmModal">
+    <div class="modal-window modal-window-sm">
+      <div class="modal-header">
+        <h3 class="modal-title text-danger"><i class="fa-solid fa-triangle-exclamation"></i> Clear All Data?</h3>
+        <button class="btn-modal-close" id="btnCloseClearModal" aria-label="Close modal">&times;</button>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-text" onclick="document.getElementById('settingsModal').classList.add('hidden')">Close</button>
-        <button type="button" id="btnSaveSettings" class="btn-gradient-small">Save Preferences</button>
+      <div class="modal-body-text">
+        <p>This action will reset the active meeting, clear custom action items, and erase saved history from local storage. Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" id="btnCancelClearData">Cancel</button>
+        <button type="button" class="btn-danger-confirm" id="btnConfirmClearData">Yes, Clear All Data</button>
       </div>
     </div>
   </div>
 
-  <!-- Free AI Guide Modal -->
-  <div id="freeAiModal" class="modal-overlay hidden">
-    <div class="modal-card free-guide-card">
+  <!-- User Profile Popover Modal -->
+  <div class="modal-backdrop hidden" id="userProfileModal">
+    <div class="modal-window modal-window-sm">
       <div class="modal-header">
-        <h3 class="modal-title"><i class="fa-solid fa-gift icon-accent"></i> Free AI Integration Guide</h3>
-        <button class="modal-close" onclick="document.getElementById('freeAiModal').classList.add('hidden')">&times;</button>
+        <h3 class="modal-title"><i class="fa-solid fa-user-gear modal-icon-teal"></i> Workspace Profile</h3>
+        <button class="btn-modal-close" id="btnCloseProfileModal" aria-label="Close modal">&times;</button>
       </div>
-      <div class="modal-body free-guide-content">
-        <p class="guide-intro">Here are the best <strong>100% free AI tools</strong> for meeting audio transcription (ASR) and LLM summarization:</p>
+      <div class="profile-modal-content">
+        <div class="profile-avatar-circle">
+          <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+        <h4 class="profile-name">Executive User</h4>
+        <span class="profile-email">workspace@synapse.ai</span>
         
-        <div class="tool-guide-card">
-          <div class="tool-guide-header">
-            <span class="tool-num">1</span>
-            <h4>Groq Cloud API (Recommended)</h4>
-            <span class="badge-free">100% Free Tier</span>
+        <div class="profile-stats-grid">
+          <div class="pstat-item">
+            <span class="pstat-num" id="profileMeetingsCount">3</span>
+            <span class="pstat-lbl">Meetings</span>
           </div>
-          <p><strong>Whisper Large V3</strong> for audio transcription + <strong>Llama 3.3 70B</strong> for meeting summaries. Completely free, no credit card required, with instant sub-second response times.</p>
-          <div class="tool-steps">
-            <span>1. Sign up at <a href="https://console.groq.com" target="_blank">console.groq.com</a></span>
-            <span>2. Click <strong>API Keys</strong> & Create Key</span>
-            <span>3. Paste into Settings in SynapseAI!</span>
+          <div class="pstat-item">
+            <span class="pstat-num">1.8 hrs</span>
+            <span class="pstat-lbl">Audio Time</span>
           </div>
-        </div>
-
-        <div class="tool-guide-card">
-          <div class="tool-guide-header">
-            <span class="tool-num">2</span>
-            <h4>Google Gemini API (Gemini 2.0 Flash)</h4>
-            <span class="badge-free">Free 15 RPM Tier</span>
+          <div class="pstat-item">
+            <span class="pstat-num">100%</span>
+            <span class="pstat-lbl">Private</span>
           </div>
-          <p>Google AI Studio provides free access to Gemini 2.0 Flash, which can directly process audio files and generate structured JSON outputs with 1M token context.</p>
-          <div class="tool-steps">
-            <span>1. Go to <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a></span>
-            <span>2. Click <strong>Get API Key</strong></span>
-            <span>3. Enter key in Settings.</span>
-          </div>
-        </div>
-
-        <div class="tool-guide-card">
-          <div class="tool-guide-header">
-            <span class="tool-num">3</span>
-            <h4>Smart Built-in Offline Fallback</h4>
-            <span class="badge-free">Zero Configuration</span>
-          </div>
-          <p>SynapseAI includes built-in realistic meeting dataset presets and natural language heuristics so you can demo and grade the full app immediately without any external keys!</p>
         </div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-gradient-small" onclick="document.getElementById('freeAiModal').classList.add('hidden')">Got it!</button>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary-teal" id="btnCloseProfileBtn" style="width: 100%;">Done</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification Container -->
-  <div id="toastContainer" class="toast-container"></div>
+  <div class="toast-container" id="toastContainer"></div>
 
-  <!-- Scripts -->
-  <script src="/static/js/visualizer.js"></script>
+  <!-- JavaScript Scripts -->
   <script src="/static/js/app.js"></script>
 </body>
 </html>

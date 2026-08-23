@@ -79,12 +79,9 @@ bundled_html = html_content.replace(
     '<link rel="stylesheet" href="/static/css/styles.css">',
     f'<style>\n{css_content}\n</style>'
 ).replace(
-    '<script src="/static/js/visualizer.js"></script>',
-    f'<script>\n{visualizer_content}\n</script>'
-).replace(
     '<script src="/static/js/app.js"></script>',
     f'{key_inject_script}\n<script>\n{app_js_content}\n</script>'
 )
 
 # Render full-page single page application
-components.html(bundled_html, height=2400, scrolling=True)
+components.html(bundled_html, height=1800, scrolling=True)
