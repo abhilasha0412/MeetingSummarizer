@@ -1,39 +1,41 @@
-# 🎙️ AI Meeting Summarizer
+# Meeting Summarizer
 
-An AI-powered web application that converts meeting audio into a text transcript and generates an organized meeting summary, key decisions, and actionable tasks.
+A web application that converts meeting audio into a text transcript and generates an organized meeting summary, key decisions, and actionable tasks.
 
 The application is designed to reduce the time required to manually review meeting recordings and identify important outcomes.
 
----
-
-## 🎥 Demo Video
-
-Watch the walkthrough demonstrating audio upload, transcription, AI summary, key decisions, action items, and application settings:
-
-▶️ **[Watch the AI Meeting Summarizer Demo Video on Google Drive](https://drive.google.com/file/d/1WcPvMj3MrvB7utzvx-flMpFcpfvbPUj2/view?usp=sharing)**
+**Live Application:** [https://meeting-summarizer-ai.streamlit.app/](https://meeting-summarizer-ai.streamlit.app/)
 
 ---
 
-## 🚀 Features
+## Demo Video
 
-- 🎙️ Upload meeting audio files
-- 📝 Automatic speech-to-text transcription
-- 🤖 AI-generated meeting summaries
-- 🎯 Extracts important key decisions
-- ✅ Generates action items from the meeting
-- 🔍 Search and view meeting transcripts
-- 📋 Interactive action-item checklist
-- 📥 Download meeting reports
-- ⚙️ Customizable application settings
-- 🎨 Responsive and clean user interface
-- 🌙 Light and dark theme support
-- 🧪 Sample meeting data for testing
+Watch the walkthrough demonstrating audio upload, transcription, summary, key decisions, action items, and application settings:
+
+[Watch the Meeting Summarizer Demo Video](https://drive.google.com/file/d/1WcPvMj3MrvB7utzvx-flMpFcpfvbPUj2/view?usp=sharing)
 
 ---
 
-## 🧠 How It Works
+## Features
 
-The application follows a simple AI processing pipeline:
+- Upload meeting audio files
+- Automatic speech-to-text transcription
+- Generated meeting summaries
+- Extracts important key decisions
+- Generates action items from the meeting
+- Search and view meeting transcripts
+- Interactive action-item checklist
+- Download meeting reports
+- Customizable application settings
+- Responsive and clean user interface
+- Light and dark theme support
+- Sample meeting data for testing
+
+---
+
+## How It Works
+
+The application follows a simple processing pipeline:
 
 ```text
     Meeting Audio
@@ -66,7 +68,7 @@ The application follows a simple AI processing pipeline:
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 - Streamlit
@@ -78,7 +80,7 @@ The application follows a simple AI processing pipeline:
 - Python
 - FastAPI
 
-### AI / Machine Learning
+### Machine Learning
 - Groq Whisper for Automatic Speech Recognition (ASR)
 - Groq LLM for meeting summarization and information extraction
 
@@ -93,7 +95,7 @@ The application follows a simple AI processing pipeline:
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 MeetingSummarizer/
@@ -122,9 +124,9 @@ MeetingSummarizer/
 
 ---
 
-## 🔑 API Configuration
+## API Configuration
 
-The application uses an API key for AI processing.
+The application uses an API key for processing.
 
 Create a `.env` file based on `.env.example`:
 
@@ -136,7 +138,7 @@ GROQ_API_KEY=your_groq_api_key_here
 
 ---
 
-## 💻 Installation
+## Installation
 
 ### 1. Clone the repository
 ```bash
@@ -161,7 +163,7 @@ GROQ_API_KEY=your_groq_api_key_here
 
 ---
 
-## ▶️ Run the Application
+## Run the Application
 
 ### Option A: Streamlit Application (Recommended)
 Run:
@@ -181,32 +183,19 @@ The API will be available at:
 
 ---
 
-## 🌐 Deployment
+## Main Application Sections
 
-The Streamlit version of the application can be deployed using **Streamlit Community Cloud**:
-
-1. Push the project to GitHub.
-2. Connect the GitHub repository to Streamlit Community Cloud.
-3. Select the `main` branch.
-4. Select `app.py` as the main file.
-5. Add `GROQ_API_KEY` under Streamlit Secrets.
-6. Deploy the application.
-
----
-
-## 📊 Main Application Sections
-
-- 🏠 **Home**: Provides the main dashboard where users can upload meeting audio and start processing.
-- 📝 **Transcript**: Displays the generated meeting transcript for review with search and audio synchronization.
-- 📋 **Summary**: Shows a concise AI-generated summary of the meeting with adjustable lengths.
-- 🎯 **Key Decisions**: Displays important decisions and conclusions made during the meeting.
-- ✅ **Action Items**: Extracts tasks from the meeting and displays information such as:
+- **Home**: Provides the main dashboard where users can upload meeting audio and start processing.
+- **Transcript**: Displays the generated meeting transcript for review with search and audio synchronization.
+- **Summary**: Shows a concise generated summary of the meeting with adjustable lengths.
+- **Key Decisions**: Displays important decisions and conclusions made during the meeting.
+- **Action Items**: Extracts tasks from the meeting and displays information such as:
   - Task deliverable
   - Owner
   - Due date
   - Priority
   - Interactive completion checkbox
-- ⚙️ **Settings**: Provides customization options such as:
+- **Settings**: Provides customization options such as:
   - Summary length
   - Language
   - Speaker information
@@ -216,7 +205,7 @@ The Streamlit version of the application can be deployed using **Streamlit Commu
 
 ---
 
-## 🔌 API Endpoints
+## API Endpoints
 
 The FastAPI backend provides the following endpoints:
 
